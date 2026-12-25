@@ -1,0 +1,7 @@
+.aistudio/
+.git/
+.gitignore
+.env*
+!.env.example
+*.log
+coverage/

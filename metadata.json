@@ -1,0 +1,6 @@
+{
+  "name": "Opus Dash",
+  "description": "Jeu de rythme et plateforme inspiré de Geometry Dash avec musique classique, pianiste antagoniste dynamique, éclairage atmosphérique, caméra réactive et éditeur de niveaux complet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

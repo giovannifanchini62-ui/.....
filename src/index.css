@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-gd: "Bungee", "Chakra Petch", system-ui, sans-serif;
+  --font-gd-sub: "Chakra Petch", "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #090617;
+    color: #f5efe6;
+    font-family: var(--font-sans);
+    touch-action: manipulation;
+  }
+
+  .landscape-forced {
+    position: fixed !important;
+    top: 0;
+    left: var(--app-vw, 100vw);
+    width: var(--app-vh, 100dvh) !important;
+    height: var(--app-vw, 100dvw) !important;
+    transform: rotate(90deg);
+    transform-origin: top left;
+    overflow: hidden;
+  }
+
+  .safe-pad {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #ffd84a;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-gd {
+  font-family: var(--font-gd);
+}
+
+.font-gd-sub {
+  font-family: var(--font-gd-sub);
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.gd-stroke-label {
+  font-family: var(--font-gd-sub);
+  font-weight: 800;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-shadow:
+    -2px -2px 0 #070314,
+     2px -2px 0 #070314,
+    -2px  2px 0 #070314,
+     2px  2px 0 #070314,
+     0px -2px 0 #070314,
+     0px  3px 0 #070314,
+    -2px  0px 0 #070314,
+     2px  0px 0 #070314,
+     0px  0px 10px rgba(155, 110, 255, 0.85);
+}
+
+.gd-title-top {
+  font-family: var(--font-gd-sub);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #fff6de;
+  -webkit-text-stroke: 1.8px #0c0420;
+  paint-order: stroke fill;
+  text-shadow:
+    0px 3px 0 #1e104b,
+    0px 0px 14px rgba(255, 224, 130, 0.72),
+    0px 0px 26px rgba(152, 96, 255, 0.55);
+}
+
+.gd-title-main {
+  font-family: var(--font-gd);
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, #aef6ff 0%, #ffffff 30%, #d28cff 68%, #e23bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2.5px #070216;
+  paint-order: stroke fill;
+  filter:
+    drop-shadow(0px 4px 0 #0c0424)
+    drop-shadow(0px 7px 0 #210a59)
+    drop-shadow(0px 0px 10px rgba(96, 220, 255, 0.92))
+    drop-shadow(0px 0px 24px rgba(196, 72, 255, 0.85));
+}
+
+.gd-pct-label {
+  font-family: var(--font-gd);
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  -webkit-text-stroke: 2px #09041a;
+  paint-order: stroke fill;
+  text-shadow:
+    0px 3px 0 #070314,
+    0px 0px 12px rgba(168, 85, 255, 0.85);
+}
+
+.gd-cross-btn {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.gd-cross-btn:hover {
+  transform: scale(1.06) translateY(-2px);
+  filter: brightness(1.12) drop-shadow(0 0 18px rgba(205, 130, 255, 0.8));
+}
+
+.gd-cross-btn:active {
+  transform: scale(0.96);
+}
+
+.gd-circle-btn {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.gd-circle-btn:hover {
+  transform: scale(1.09) translateY(-2px);
+  filter: brightness(1.15) drop-shadow(0 0 14px rgba(255, 212, 74, 0.72));
+}
+
+.gd-circle-btn:active {
+  transform: scale(0.95);
+}
+
+@keyframes gdOrbitSlow {
+  0%, 100% {
+    transform: rotate(-4deg) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: rotate(4deg) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes gdOrbitReverse {
+  0%, 100% {
+    transform: rotate(5deg) scale(1.02);
+    opacity: 0.78;
+  }
+  50% {
+    transform: rotate(-5deg) scale(0.98);
+    opacity: 0.96;
+  }
+}
+
+@keyframes splashKenBurns {
+  0% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1.09);
+  }
+}
+
+.gd-orbit-slow {
+  animation: gdOrbitSlow 5.5s ease-in-out infinite;
+}
+
+.gd-orbit-reverse {
+  animation: gdOrbitReverse 6.8s ease-in-out infinite;
+}
+
+.splash-ken-burns {
+  animation: splashKenBurns 6s ease-out forwards;
+}
+
+/* Subtle custom scrollbars for editor lists */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(210, 175, 255, 0.28);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(225, 102, 255, 0.6);
+}
+
+/* Compact landscape sizing (works in BOTH native landscape & CSS 90deg forced landscape!) */
+[data-compact="true"] .gd-menu-shell {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+[data-compact="true"] .gd-title-top {
+  font-size: 19px;
+  margin-bottom: 0;
+  -webkit-text-stroke-width: 1.5px;
+}
+
+[data-compact="true"] .gd-title-main {
+  font-size: 40px;
+  line-height: 0.94;
+  -webkit-text-stroke-width: 2px;
+}
+
+[data-compact="true"] .gd-menu-clef {
+  width: 44px;
+  height: 76px;
+}
+
+[data-compact="true"] .gd-menu-notes {
+  transform: scale(0.62);
+}
+
+[data-compact="true"] .gd-cross-box-lg {
+  width: 112px;
+  height: 112px;
+}
+
+[data-compact="true"] .gd-cross-box-md {
+  width: 80px;
+  height: 80px;
+}
+
+[data-compact="true"] .gd-cross-icon-lg {
+  transform: translateY(-4px) scale(0.72);
+}
+
+[data-compact="true"] .gd-cross-icon-md {
+  transform: translateY(-4px) scale(0.64);
+}
+
+[data-compact="true"] .gd-cross-label-lg {
+  font-size: 17px;
+  margin-top: -22px;
+}
+
+[data-compact="true"] .gd-cross-label-md {
+  font-size: 11px;
+  margin-top: -15px;
+}
+
+[data-compact="true"] .gd-circle-box-sm {
+  width: 40px;
+  height: 40px;
+}
+
+[data-compact="true"] .gd-circle-box-md {
+  width: 46px;
+  height: 46px;
+}
+
+[data-compact="true"] .gd-circle-glyph {
+  transform: scale(0.74);
+}
+
+[data-compact="true"] .gd-circle-label {
+  font-size: 9px;
+}
+
+[data-compact="true"] .gd-menu-trio {
+  gap: 24px;
+}
+
+[data-compact="true"] .gd-menu-bottom {
+  gap: 18px;
+}
+
